@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/card"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/tab_mods"
+        style="@style/Tab"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:drawableTop="@drawable/ic_mods"
+        android:text="@string/tab_mods" />
+
+    <TextView
+        android:id="@+id/tab_catalog"
+        style="@style/Tab"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:drawableTop="@drawable/ic_catalog"
+        android:text="@string/tab_catalog" />
+
+    <TextView
+        android:id="@+id/tab_loader"
+        style="@style/Tab"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:drawableTop="@drawable/ic_loader"
+        android:text="@string/tab_loader" />
+</LinearLayout>

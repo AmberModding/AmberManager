@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">AmberInstaller</string>
+    <string name="app_name" translatable="false">AmberManager</string>
     <string name="subtitle">Mod loader for ARK Mobile 2.0.29</string>
     <string name="unknown" translatable="false">—</string>
     <string name="row_root">Root</string>
@@ -23,7 +23,7 @@
     <string name="state_none">Not installed</string>
     <string name="state_update">Update available</string>
     <string name="state_installed">Installed</string>
-    <string name="info_no_root">Allow root for AmberInstaller, then check again.</string>
+    <string name="info_no_root">Allow root for AmberManager, then check again.</string>
     <string name="info_no_game">Install ARK: Survival Evolved Mobile 2.0.29 first.</string>
     <string name="info_broken">Install the loader again to repair it.</string>
     <string name="info_disabled">Version %1$s is disabled in the root manager.</string>
@@ -71,4 +71,43 @@
     <string name="err_module">the module manager failed (code %1$d)</string>
     <string name="err_read_game">cannot read %1$s</string>
     <string name="err_copy">copying failed: %1$s</string>
+    <string name="tab_mods">Mods</string>
+    <string name="tab_catalog">Catalog</string>
+    <string name="tab_loader">Loader</string>
+    <string name="search">Search</string>
+    <plurals name="mods">
+        <item quantity="one">%1$d installed</item>
+        <item quantity="other">%1$d installed</item>
+    </plurals>
+    <string name="mods_none">No mods yet</string>
+    <string name="mod_broken">mod.json is damaged</string>
+    <string name="mod_needs">needs %1$s</string>
+    <string name="mod_needs_loader">needs loader %1$s</string>
+    <string name="installed">Installed: %1$s</string>
+    <string name="needed_by">Needed by: %1$s</string>
+    <string name="btn_update">Update</string>
+    <string name="btn_update_all">Update all (%1$d)</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_close_game">Close the game</string>
+    <string name="btn_server">Server</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_use_anyway">Use anyway</string>
+    <string name="ask_remove">Remove %1$s with its settings?</string>
+    <string name="ask_close_game">The game is running. Close it to turn mods on or off.</string>
+    <string name="ask_dependencies">These mods are installed too:\n\n%1$s</string>
+    <string name="task_installing">Installing %1$s…</string>
+    <string name="task_removing">Removing %1$s…</string>
+    <string name="server_none">No server</string>
+    <string name="server_hint">Set the address of a mod server to download mods.</string>
+    <string name="server_example" translatable="false">https://mods.example.com</string>
+    <string name="server_trust">Mods run code in the game. Use only servers you trust.</string>
+    <string name="server_insecure">Without https, anyone on the network can replace the mods you download.</string>
+    <string name="server_bad">Not a server address: %1$s</string>
+    <string name="catalog_loading">Loading…</string>
+    <string name="catalog_error">The server cannot be reached: %1$s</string>
+    <string name="catalog_empty">The server has no mods yet</string>
+    <string name="catalog_not_found">Nothing found</string>
+    <string name="err_no_folder">Start the game once, then try again</string>
+    <string name="err_package">not a suitable mod package: %1$s</string>
+    <string name="err_dependency">The server has no suitable version of %1$s</string>
 </resources>

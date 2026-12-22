@@ -1,14 +1,16 @@
-# AmberInstaller
+# AmberManager
 
-[![build](https://github.com/AmberModding/AmberInstaller/actions/workflows/build.yml/badge.svg)](https://github.com/AmberModding/AmberInstaller/actions/workflows/build.yml)
+[![build](https://github.com/AmberModding/AmberManager/actions/workflows/build.yml/badge.svg)](https://github.com/AmberModding/AmberManager/actions/workflows/build.yml)
 
-Android app that installs the mod loader for ARK: Survival Evolved Mobile 2.0.29.
+Android app that manages mods for ARK: Survival Evolved Mobile 2.0.29.
 
 ![Screenshot](docs/screenshot.png)
 
-- Installs, updates and removes the loader, online or from a file
-- Uses a module on Magisk, KernelSU and APatch with Zygisk
-- Patches the game's library on other rooted devices and emulators
+- **Mods:** turn on and off, update, remove, install from a zip
+- **Catalog:** download mods with their dependencies from an [AmberServer](https://github.com/AmberModding/AmberServer)
+- **Loader:** install, update and remove the mod loader
+
+The loader is a module on Magisk, KernelSU and APatch with Zygisk. On other rooted devices and emulators the app patches the game's library.
 
 Requires Android 7.0+ and root.
 

@@ -1,4 +1,4 @@
-package com.ambermodding.installer;
+package com.ambermodding.manager;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;

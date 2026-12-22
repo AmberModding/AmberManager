@@ -1,4 +1,4 @@
-package com.ambermodding.installer;
+package com.ambermodding.manager;
 
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
@@ -7,8 +7,6 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -51,7 +49,7 @@ final class Installer {
         boolean viaModule() { return manager != null && zygisk; }
         boolean installed() { return moduleVersion != null && !moduleRemoving || directPatched && directLib; }
         String installedVersion() {
-            if (moduleVersion != null && !moduleRemoving) return plainVersion(moduleVersion);
+            if (moduleVersion != null && !moduleRemoving) return Versions.plain(moduleVersion);
             return directPatched && directLib ? directVersion : null;
         }
     }
@@ -65,26 +63,6 @@ final class Installer {
     }
 
     private String s(int id, Object... args) { return ctx.getString(id, args); }
-
-    static String plainVersion(String v) {
-        if (v == null) return null;
-        v = v.trim();
-        return v.startsWith("v") || v.startsWith("V") ? v.substring(1) : v;
-    }
-
-    /** a < b: negative. "1.10.0" > "1.9.2". */
-    static int compareVersions(String a, String b) {
-        String[] x = plainVersion(a).split("[.\\-]"), y = plainVersion(b).split("[.\\-]");
-        for (int i = 0; i < Math.max(x.length, y.length); i++) {
-            int p = i < x.length ? num(x[i]) : 0, q = i < y.length ? num(y[i]) : 0;
-            if (p != q) return p < q ? -1 : 1;
-        }
-        return 0;
-    }
-
-    private static int num(String s) {
-        try { return Integer.parseInt(s.replaceAll("[^0-9].*", "")); } catch (NumberFormatException e) { return 0; }
-    }
 
     // ------------------------------------------------------------------ status
     Status status() {
@@ -212,16 +190,6 @@ final class Installer {
         return dir;
     }
 
-    private static void write(File f, byte[] data) throws IOException {
-        File parent = f.getParentFile();
-        if (parent != null && !parent.exists() && !parent.mkdirs()) throw new IOException("cannot create " + parent);
-        try (FileOutputStream o = new FileOutputStream(f)) { o.write(data); }
-    }
-
-    private static byte[] readFile(File f) throws IOException {
-        try (InputStream in = new FileInputStream(f)) { return Root.readAll(in); }
-    }
-
     private File backupFile(Status st) {
         return new File(ctx.getFilesDir(), "backup/" + st.gameVersion + "/libgnustl_shared.so");
     }
@@ -239,7 +207,7 @@ final class Installer {
         boolean patched = ElfPatch.hasNeeded(current, LOADER);
         File backup = backupFile(st);
         if (!patched && !backup.exists()) {
-            write(backup, current);
+            Files.write(backup, current);
             log.line(s(R.string.log_backup));
         }
         byte[] out = ElfPatch.addNeeded(current, LOADER);
@@ -247,10 +215,10 @@ final class Installer {
         File dir = stage();
         File loaderF = new File(dir, LOADER), gnustlF = new File(dir, "libgnustl_shared.so");
         File verF = new File(dir, "VERSION"), tarF = new File(dir, "bundle.tar");
-        write(loaderF, loader);
-        write(verF, (ver + "\n").getBytes(StandardCharsets.UTF_8));
-        write(tarF, tar);
-        if (out != current) write(gnustlF, out);
+        Files.write(loaderF, loader);
+        Files.write(verF, (ver + "\n").getBytes(StandardCharsets.UTF_8));
+        Files.write(tarF, tar);
+        if (out != current) Files.write(gnustlF, out);
 
         Owner lib = ownerOf(gnustl);
         StringBuilder sh = new StringBuilder("set -e\n");
@@ -306,7 +274,7 @@ final class Installer {
         byte[] clean;
         File backup = backupFile(st);
         boolean fromBackup = false;
-        byte[] saved = backup.exists() ? readFile(backup) : null;
+        byte[] saved = backup.exists() ? Files.read(backup) : null;
         if (saved != null && saved.length > 0 && !ElfPatch.hasNeeded(saved, LOADER)) {
             clean = saved;
             fromBackup = true;
@@ -316,7 +284,7 @@ final class Installer {
         StringBuilder sh = new StringBuilder("set -e\n");
         if (clean != current) {
             File f = new File(stage(), "libgnustl_shared.so");
-            write(f, clean);
+            Files.write(f, clean);
             sh.append(copy(f, gnustl, ownerOf(gnustl), "755"));
         }
         sh.append("rm -f ").append(Root.q(st.libDir + "/" + LOADER)).append('\n')

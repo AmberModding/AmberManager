@@ -12,5 +12,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AmberInstaller"
+rootProject.name = "AmberManager"
 include(":app")

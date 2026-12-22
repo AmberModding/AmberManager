@@ -1,4 +1,4 @@
-package com.ambermodding.installer;
+package com.ambermodding.manager;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -35,25 +35,22 @@ final class Root {
         }
     }
 
-    /** A file only root can read, or null. */
-    static byte[] read(String path) {
+    /** The raw stdout of a script, or null if it failed. */
+    static byte[] output(String script) {
         try {
             Process p = new ProcessBuilder("su").start();
             OutputStream in = p.getOutputStream();
-            in.write(("cat " + q(path) + "\nexit $?\n").getBytes(StandardCharsets.UTF_8));
+            in.write(("exec 2>/dev/null\n" + script + "\nexit $?\n").getBytes(StandardCharsets.UTF_8));
             in.close();
             byte[] out = readAll(p.getInputStream());
-            readAll(p.getErrorStream());
             return p.waitFor() == 0 ? out : null;
         } catch (IOException | InterruptedException e) {
             return null;
         }
     }
 
-    static boolean available() {
-        Result r = run("id -u");
-        return r.ok() && r.out.trim().equals("0");
-    }
+    /** A file only root can read, or null. */
+    static byte[] read(String path) { return output("cat " + q(path)); }
 
     static byte[] readAll(InputStream s) throws IOException {
         ByteArrayOutputStream o = new ByteArrayOutputStream();

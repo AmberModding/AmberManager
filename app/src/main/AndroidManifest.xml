@@ -10,11 +10,13 @@
         <package android:name="com.studiowildcard.wardrumstudios.ark" />
     </queries>
 
+    <!-- Cleartext: a mod server in the local network, only after a warning. -->
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:theme="@style/AppTheme">
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true">
         <!-- Handles its own configuration changes: a rotation must not interrupt an install. -->
         <activity
             android:name=".MainActivity"

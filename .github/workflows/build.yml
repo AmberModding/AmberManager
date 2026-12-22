@@ -20,10 +20,10 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew assembleDebug lintDebug
+      - run: ./gradlew assembleDebug lintDebug testDebugUnitTest
       - uses: actions/upload-artifact@v4
         with:
-          name: AmberInstaller-debug
+          name: AmberManager-debug
           path: app/build/outputs/apk/debug/app-debug.apk
 
   release:
@@ -50,7 +50,7 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE"
           ./gradlew assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk "AmberInstaller-${GITHUB_REF_NAME#v}.apk"
-      - run: gh release create "$GITHUB_REF_NAME" AmberInstaller-*.apk --generate-notes
+          cp app/build/outputs/apk/release/app-release.apk "AmberManager-${GITHUB_REF_NAME#v}.apk"
+      - run: gh release create "$GITHUB_REF_NAME" AmberManager-*.apk --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
