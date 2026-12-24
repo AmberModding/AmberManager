@@ -6,9 +6,9 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
-/** The newest ArkModLoader release on GitHub and its Magisk-module zip. */
+/** The newest AmberCore release on GitHub and its Magisk-module zip. */
 final class Releases {
-    static final String REPO = "Kapiushoni/ark-modloader";
+    static final String REPO = "AmberModding/AmberCore";
 
     static final class Release {
         String tag, name, assetUrl;

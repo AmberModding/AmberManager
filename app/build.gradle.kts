@@ -10,8 +10,8 @@ android {
         applicationId = "com.ambermodding.installer"  // the app was AmberInstaller before 2.0
         minSdk = 24
         targetSdk = 34
-        versionCode = 3
-        versionName = "2.0.0"
+        versionCode = 4
+        versionName = "2.0.1"
     }
 
     val keystore = System.getenv("KEYSTORE")
